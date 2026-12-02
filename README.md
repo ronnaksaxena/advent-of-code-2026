@@ -24,13 +24,6 @@ Cargo wants this structure
 └── src/
     └── main.rs
 
-Inside cargo.toml
-[package]
-name = "day12-1"      # can't start with a digit, so rename
-version = "0.1.0"
-edition = "2021"
-
-[dependencies]
 
 
 run with
