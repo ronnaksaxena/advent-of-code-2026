@@ -1,3 +1,15 @@
+/*
+The optimal order to yield the greatest distance will always be 
+all of the 'r's, all of the 'v's, 'b's, 'g's, 'y's, 'o's
+ex: rrrvvvbbbgggyyyooo
+This is because the largest distance from 1 waypoint is itself r -> r (+6)
+and
+The next largest distance is the one before it r -> v -> b etc (+5)
+
+Edge case is if you are missing any chars you just pick the next closest one
+example: "br" becomes r -> b (+4)
+*/
+
 use std::fs;
 use std::collections::HashMap;
 use std::sync::LazyLock;
@@ -13,20 +25,6 @@ static ORDER: LazyLock<HashMap<char, i32>> = LazyLock::new(|| {
         ('v', 5),
     ])
 });
-
-/*
-The optimal order to yield the greatest distance will always be 
-all of the 'r's, all of the 'v's, 'b's, 'g's, 'y's, 'o's
-ex: rrrvvvbbbgggyyyooo
-This is because the largest distance from 1 waypoint is itself r -> r (+6)
-and
-The next largest distance is the one before it r -> v -> b etc (+5)
-
-Edge case is if you are missing any chars you just pick the next closest one
-example: "br" becomes r -> b (+4)
-
-
-*/
 
 fn main() {
     // // Test cases
