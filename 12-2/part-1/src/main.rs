@@ -20,8 +20,8 @@ fn main() {
     // println!("{}", solve("vbgyor".to_string())); // 30
     // println!("{}", solve("vvvvvv".to_string())); // 35
 
-    let input = fs::read_to_string("../input.txt")
-    .expect("Failed to read input.txt");
+    let input = fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../input.txt"))
+        .expect("Failed to read input.txt");
 
     let mut programArr: Vec<&str> = Vec::new();
     for line in input.lines() {
