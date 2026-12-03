@@ -46,18 +46,25 @@ fn main() {
 }
 
 fn solve(program: String) -> i32 {
-    let mut cur: char = 'r';
-    let mut total_distance: i32 = 0;
+    let order = vec!(["r", "o", "y", "g", "b", "v"]);
+    let mut max_dist: i32 = 0;
 
-    for nextPos in program.chars() {
-        let distanceTraveled = findNextDistance(cur, nextPos);
-        cur = nextPos;
-        total_distance += distanceTraveled;
+    // first find count of each char
+    let mut counts = HashMap::new();
+    for c in program.chars() {
+        *counts.entry(c).or_insert(0) += 1;
     }
 
-    total_distance
-}
+    // start with the 'r's
+    max_dist = (counts['r'] * 7);
+    let mut prevGroup: char = 'r';
+    // group in rev order and accumulate distance
+    for c in order.rev() {
+        // skip if are none
+        if counts
+    }
 
+}
 
 // if order[next] > order[cur]: distance is next - cur
 // else: distance is 6 - (order[next] - order[cur])
@@ -72,4 +79,3 @@ fn findNextDistance(cur: char, next: char) -> i32 {
         6 - (cur_I - next_I)
     }
 }
-
