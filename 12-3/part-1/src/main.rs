@@ -2,30 +2,26 @@ use std::{cmp, fs};
 
 fn main() {
 
-    match parse_input("/../test5.txt") {
+     match parse_input("/../test1.txt") {
         Err(e) => println!("Received error: {}", e),
-        Ok(forrest) => println!("Test case 5 is {}, expecting 1", solve(&forrest))
+        Ok(forrest) => println!("Test case 1 is {}, expecting 1", solve(&forrest))
     }
-    match parse_input("/../test6.txt") {
-        Err(e) => println!("Received error: {}", e),
-        Ok(forrest) => println!("Test case 6 is {}, expecting 1", solve(&forrest))
-    }
-    match parse_input("/../test7.txt") {
-        Err(e) => println!("Received error: {}", e),
-        Ok(forrest) => println!("Test case 7 is {}, expecting 6", solve(&forrest))
-    }
-    match parse_input("/../test8.txt") {
-        Err(e) => println!("Received error: {}", e),
-        Ok(forrest) => println!("Test case 8 is {}, expecting 5", solve(&forrest))
-    }
-    match parse_input("/../test9.txt") {
-        Err(e) => println!("Received error: {}", e),
-        Ok(forrest) => println!("Test case 9 is {}, expecting 196", solve(&forrest))
-    }
-        match parse_input("/../input.txt") {
-        Err(e) => println!("Received error: {}", e),
-        Ok(forrest) => println!("Solution is {}", solve(&forrest))
-    }
+    // match parse_input("/../test2.txt") {
+    //     Err(e) => println!("Received error: {}", e),
+    //     Ok(forrest) => println!("Test case 2 is {}, expecting 2", solve(&forrest))
+    // }
+    // match parse_input("/../test3.txt") {
+    //     Err(e) => println!("Received error: {}", e),
+    //     Ok(forrest) => println!("Test case 3 is {}, expecting 5", solve(&forrest))
+    // }
+    // match parse_input("/../test4.txt") {
+    //     Err(e) => println!("Received error: {}", e),
+    //     Ok(forrest) => println!("Test case 4 is {}, expecting 30", solve(&forrest))
+    // }
+    //     match parse_input("/../input.txt") {
+    //     Err(e) => println!("Received error: {}", e),
+    //     Ok(forrest) => println!("Solution is {}", solve(&forrest))
+    // }
 }
 
 fn parse_input(path: &'static str) -> Result<Vec<Vec<char>>, Box<dyn std::error::Error>> {
